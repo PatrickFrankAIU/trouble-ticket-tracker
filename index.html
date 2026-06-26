@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trouble Ticket Tracker</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1 class="site-title">&#128187; Trouble Ticket Tracker</h1>
+        <p class="site-subtitle">IT Help Desk &mdash; Internal Tool</p>
+      </div>
+      <button class="btn btn-reset" id="reset-demo-btn" type="button">
+        Reset Demo Data
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section class="dashboard" aria-label="Ticket summary">
+      <h2 class="section-heading">Summary</h2>
+      <div class="dashboard-cards" id="dashboard">
+        <!-- Filled in by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===================== ADD TICKET FORM ===================== -->
+    <section class="form-section" aria-label="Add a new ticket">
+      <h2 class="section-heading">Add New Ticket</h2>
+      <form id="ticket-form" class="ticket-form" novalidate>
+
+        <div class="form-group">
+          <label for="title">Title <span class="required" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Brief summary of the issue"
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            placeholder="More details about the issue (optional)"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="priority">Priority <span class="required" aria-hidden="true">*</span></label>
+            <select id="priority" name="priority" required>
+              <option value="">-- Select --</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status <span class="required" aria-hidden="true">*</span></label>
+            <select id="status" name="status" required>
+              <option value="Open" selected>Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add Ticket</button>
+          <button type="button" class="btn btn-secondary" id="clear-form-btn">Clear</button>
+        </div>
+
+        <!-- Shown when validation fails -->
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      </form>
+    </section>
+
+    <!-- ===================== SEARCH & FILTER ===================== -->
+    <section class="controls-section" aria-label="Search and filter tickets">
+      <h2 class="section-heading">Tickets</h2>
+      <div class="controls">
+
+        <div class="control-group">
+          <label for="search">Search</label>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search by title or description&hellip;"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="control-group">
+          <label for="filter-status">Filter by Status</label>
+          <select id="filter-status">
+            <option value="All">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="filter-priority">Filter by Priority</label>
+          <select id="filter-priority">
+            <option value="All">All Priorities</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== TICKET LIST ===================== -->
+    <section aria-label="Ticket list">
+      <p class="results-count" id="results-count"></p>
+      <ul class="ticket-list" id="ticket-list" aria-live="polite">
+        <!-- Ticket cards are inserted here by JavaScript -->
+      </ul>
+      <p class="empty-state" id="empty-state" hidden>
+        No tickets match your current search or filters.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Trouble Ticket Tracker &mdash; Data stored locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
